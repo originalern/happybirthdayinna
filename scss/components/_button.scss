@@ -1,0 +1,52 @@
+@use 'sass:color';
+@use '../base/variables' as *;
+@use '../base/functions' as *;
+
+.button {
+  display: inline-flex;
+  min-width: toREm(256px);
+  min-height: toREm(70px);
+  align-items: center;
+  justify-content: center;
+  padding: toREm(16px) toREm(38px);
+  border: 0;
+  border-radius: toREm(999px);
+  background: #fad1d1;
+  box-shadow: 0 0 toREm(13px) rgba(#fad1d1, 0.72);
+  color: #484343;
+  font-family: $font-heading;
+  font-size: toREm(24px);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+
+  &:hover {
+    background: color.adjust(#fad1d1, $lightness: 3%);
+    box-shadow: 0 0 toREm(20px) rgba(#fad1d1, 0.88);
+    transform: translateY(-toREm(2px));
+  }
+
+  &:focus-visible {
+    outline: toREm(3px) solid $color-white;
+    outline-offset: toREm(5px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .button {
+    min-width: toREm(220px);
+    min-height: toREm(60px);
+    padding: toREm(14px) toREm(32px);
+    font-size: toREm(21px);
+  }
+}

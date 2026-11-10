@@ -1,0 +1,200 @@
+@use '../../base/functions' as *;
+@use '../../base/variables' as *;
+
+.qwest-year {
+  padding-top: toREm(42px);
+  padding-bottom: toREm(70px);
+}
+
+.qwest-year__heading {
+  margin-bottom: toREm(36px);
+
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: toREm(10px);
+    margin: 0;
+    color: $color-white;
+    font-family: $font-heading;
+    font-size: toREm(40px);
+    font-weight: 700;
+  }
+
+  h2 span {
+    color: $color-pink;
+  }
+
+  p {
+    max-width: toREm(420px);
+    margin: toREm(14px) 0 0;
+    color: #ded7d7;
+    font-size: toREm(15px);
+    line-height: 1.55;
+  }
+}
+
+.qwest-year__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: toREm(36px);
+}
+
+.quest-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+
+  &__cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 251 / 340;
+    overflow: hidden;
+    border-radius: toREm(12px);
+    background: #171717;
+
+    &::after {
+      position: absolute;
+      inset: 35% 0 0;
+      background: linear-gradient(transparent, rgba(#000, 0.86));
+      content: '';
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 220ms ease;
+    }
+
+    &:hover img {
+      transform: scale(1.035);
+    }
+
+    h3 {
+      position: absolute;
+      z-index: 1;
+      right: toREm(18px);
+      bottom: toREm(18px);
+      left: toREm(18px);
+      margin: 0;
+      color: $color-white;
+      font-family: $font-heading;
+      font-size: toREm(32px);
+      font-weight: 700;
+      line-height: 1.14;
+      text-align: left;
+    }
+  }
+
+  h4 {
+    margin: toREm(20px) 0 toREm(12px);
+    color: #eee8e8;
+    font-family: $font-heading;
+    font-size: toREm(20px);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  &__description {
+    margin: 0;
+    color: #bcb5b5;
+    font-size: toREm(15px);
+    line-height: 1.45;
+  }
+
+  &__icon {
+    width: toREm(152px);
+    max-width: 100%;
+    height: toREm(111px);
+    margin: auto 0 toREm(12px);
+    object-fit: contain;
+  }
+
+  &__reward {
+    margin: 0;
+    color: $color-green;
+    font-size: toREm(15px);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 900px) {
+  .qwest-year__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: toREm(42px) toREm(28px);
+  }
+
+  .quest-card h4 {
+    min-height: toREm(40px);
+  }
+
+  .quest-card__icon {
+    margin-top: toREm(22px);
+  }
+}
+
+@media (max-width: 600px) {
+  .qwest-year {
+    padding-top: toREm(30px);
+    padding-bottom: toREm(48px);
+  }
+
+  .qwest-year__heading {
+    margin-bottom: toREm(24px);
+
+    h2 {
+      font-size: toREm(32px);
+    }
+
+    p {
+      margin-top: toREm(10px);
+      font-size: toREm(14px);
+    }
+  }
+
+  .qwest-year__grid {
+    gap: toREm(34px) toREm(16px);
+  }
+
+  .quest-card h4 {
+    min-height: toREm(44px);
+    margin: toREm(14px) 0 toREm(8px);
+    font-size: toREm(16px);
+  }
+
+  .quest-card__description {
+    font-size: toREm(13px);
+  }
+
+  .quest-card__icon {
+    width: toREm(152px);
+    height: toREm(111px);
+    margin-top: toREm(18px);
+  }
+
+  .quest-card__reward {
+    font-size: toREm(12px);
+  }
+
+  .quest-card__cover h3 {
+    right: toREm(10px);
+    bottom: toREm(12px);
+    left: toREm(10px);
+    font-size: toREm(22px);
+  }
+}
+
+@media (max-width: 360px) {
+  .qwest-year__grid {
+    grid-template-columns: 1fr;
+    gap: toREm(30px);
+  }
+
+  .quest-card h4 {
+    min-height: 0;
+  }
+}

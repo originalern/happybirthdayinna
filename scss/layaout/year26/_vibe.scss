@@ -1,0 +1,128 @@
+@use '../../base/functions' as *;
+@use '../../base/variables' as *;
+
+.vibe {
+  padding-top: toREm(54px);
+  padding-bottom: toREm(90px);
+}
+
+.vibe__heading {
+  margin-bottom: toREm(54px);
+
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: toREm(10px);
+    margin: 0;
+    color: $color-white;
+    font-family: $font-heading;
+    font-size: toREm(40px);
+    font-weight: 700;
+  }
+
+  h2 span {
+    color: $color-pink;
+  }
+
+  p {
+    max-width: toREm(460px);
+    margin: toREm(14px) 0 0;
+    color: #ded7d7;
+    font-size: toREm(15px);
+    line-height: 1.55;
+  }
+}
+
+.vibe__columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: toREm(100px);
+}
+
+.vibe__column {
+  min-width: 0;
+}
+
+.vibe-entry {
+  padding: 0 0 toREm(28px);
+  border-bottom: 1px solid rgba($color-white, 0.8);
+
+  & + & {
+    margin-top: toREm(34px);
+  }
+
+  h3 {
+    margin: 0 0 toREm(22px);
+    color: $color-white;
+    font-family: $font-heading;
+    font-size: toREm(22px);
+    font-weight: 700;
+  }
+
+  h4 {
+    margin: 0 0 toREm(8px);
+    color: #e6dede;
+    font-family: $font-heading;
+    font-size: toREm(17px);
+    font-weight: 500;
+  }
+
+  p {
+    margin: 0;
+    color: #d0c8c8;
+    font-size: toREm(13px);
+    line-height: 1.5;
+  }
+
+  &__update + &__update {
+    margin-top: toREm(22px);
+  }
+}
+
+@media (max-width: 800px) {
+  .vibe__columns {
+    gap: toREm(48px);
+  }
+}
+
+@media (max-width: 600px) {
+  .vibe {
+    padding-top: toREm(36px);
+    padding-bottom: toREm(54px);
+  }
+
+  .vibe__heading {
+    margin-bottom: toREm(32px);
+
+    h2 {
+      font-size: toREm(30px);
+    }
+
+    p {
+      margin-top: toREm(10px);
+      font-size: toREm(14px);
+    }
+  }
+
+  .vibe__columns {
+    grid-template-columns: 1fr;
+    gap: toREm(34px);
+  }
+
+  .vibe-entry {
+    padding-bottom: toREm(22px);
+
+    h3 {
+      margin-bottom: toREm(14px);
+      font-size: toREm(20px);
+    }
+
+    h4 {
+      font-size: toREm(16px);
+    }
+
+    p {
+      font-size: toREm(12px);
+    }
+  }
+}

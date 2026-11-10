@@ -1,0 +1,57 @@
+@use './functions' as *;
+@use './variables' as *;
+
+:root {
+  font-family: $font-body;
+  color: $color-text;
+  background: $color-background;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: toREm(320px);
+}
+
+body {
+  min-width: toREm(320px);
+  min-height: 100vh;
+  margin: 0;
+  background: $color-background;
+  color: $color-text;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.container {
+  width: min(100% - #{$container-gutter * 2}, $container-width);
+  margin-inline: auto;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: calc(100% - toREm(32px));
+  }
+}

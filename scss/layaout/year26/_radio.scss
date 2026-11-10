@@ -1,0 +1,141 @@
+@use '../../base/functions' as *;
+@use '../../base/variables' as *;
+
+.radio {
+  padding-top: toREm(54px);
+  padding-bottom: toREm(80px);
+}
+
+.radio__heading {
+  margin-bottom: toREm(40px);
+
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: toREm(10px);
+    margin: 0;
+    color: $color-white;
+    font-family: $font-heading;
+    font-size: toREm(40px);
+    font-weight: 700;
+  }
+
+  h2 span {
+    color: $color-pink;
+  }
+
+  > p {
+    max-width: toREm(460px);
+    margin: toREm(14px) 0 0;
+    color: #ded7d7;
+    font-size: toREm(15px);
+    line-height: 1.55;
+  }
+}
+
+.radio__feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+  align-items: center;
+  gap: toREm(56px);
+
+  > img {
+    width: 100%;
+    height: auto;
+    border-radius: toREm(10px);
+    object-fit: cover;
+  }
+}
+
+.radio__feature-copy {
+  h3 {
+    margin: 0 0 toREm(8px);
+    color: $color-white;
+    font-family: $font-heading;
+    font-size: toREm(22px);
+    font-weight: 700;
+  }
+
+  p {
+    margin: 0 0 toREm(12px);
+    color: #e5dddd;
+    font-size: toREm(14px);
+    line-height: 1.5;
+  }
+
+  .radio__feature-label {
+    margin-bottom: toREm(18px);
+    color: #c9c0c0;
+    font-size: toREm(12px);
+  }
+
+  small {
+    display: block;
+    margin-top: toREm(18px);
+    color: #b8afaf;
+    font-size: toREm(11px);
+    line-height: 1.55;
+  }
+}
+
+.radio__placeholders {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: toREm(28px);
+  margin-top: toREm(56px);
+}
+
+.radio__placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 2;
+  background: $color-gray;
+}
+
+@media (max-width: 800px) {
+  .radio__feature {
+    gap: toREm(28px);
+  }
+
+  .radio__placeholders {
+    gap: toREm(18px);
+  }
+}
+
+@media (max-width: 600px) {
+  .radio {
+    padding-top: toREm(36px);
+    padding-bottom: toREm(52px);
+  }
+
+  .radio__heading {
+    margin-bottom: toREm(26px);
+
+    h2 {
+      font-size: toREm(30px);
+    }
+
+    > p {
+      margin-top: toREm(10px);
+      font-size: toREm(14px);
+    }
+  }
+
+  .radio__feature {
+    grid-template-columns: 1fr;
+    gap: toREm(20px);
+  }
+
+  .radio__feature-copy h3 {
+    font-size: toREm(20px);
+  }
+
+  .radio__placeholders {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: toREm(14px);
+    margin-top: toREm(30px);
+  }
+
+  .radio__placeholder {
+    aspect-ratio: 3 / 4;
+  }
+}

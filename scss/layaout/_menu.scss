@@ -1,0 +1,171 @@
+@use '../base/functions' as *;
+@use '../base/variables' as *;
+
+.menu-body {
+  background: $color-background;
+}
+
+.menu-page {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  padding: toREm(72px) toREm(40px);
+  background:
+    linear-gradient(rgba(#17140f, 0.42), rgba(#17140f, 0.48)),
+    url('/src/assets/menu/menue-background.png') center center / cover no-repeat;
+
+  &__logo {
+    position: absolute;
+    z-index: 2;
+    top: toREm(14px);
+    left: toREm(20px);
+    display: block;
+    width: toREm(160px);
+    height: toREm(100px);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: sepia(1) saturate(2.6) hue-rotate(350deg) brightness(1.08);
+    }
+  }
+}
+
+.menu-cards {
+  display: flex;
+  width: min(100%, toREm(1450px));
+  align-items: center;
+  justify-content: center;
+  gap: clamp(toREm(32px), 4vw, toREm(72px));
+}
+
+.menu-card {
+  position: relative;
+  z-index: 0;
+  display: block;
+  flex: 0 0 toREm(440px);
+  width: toREm(440px);
+  height: toREm(665px);
+  padding: toREm(5px);
+  border: toREm(3px) solid #050505;
+  background: #050505;
+  box-shadow: 0 toREm(12px) toREm(30px) rgba(#000, 0.34);
+  transition:
+    transform 220ms ease,
+    border-width 220ms ease,
+    box-shadow 320ms ease;
+
+  &::after {
+    position: absolute;
+    z-index: -1;
+    inset: -8%;
+    background: linear-gradient(135deg, $color-card-gold, $color-card-cream);
+    content: '';
+    filter: blur(toREm(28px));
+    opacity: 0;
+    transition:
+      opacity 320ms ease,
+      filter 320ms ease;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &:hover,
+  &:focus-visible {
+    z-index: 2;
+    border: toREm(16px) solid transparent;
+    background:
+      linear-gradient(#050505, #050505) padding-box,
+      linear-gradient(135deg, $color-card-gold, $color-card-cream) border-box;
+    box-shadow:
+      0 toREm(20px) toREm(46px) rgba(#000, 0.5),
+      0 0 toREm(44px) rgba($color-card-gold, 0.3);
+    transform: scale(1.12);
+
+    &::after {
+      filter: blur(toREm(38px));
+      opacity: 0.48;
+    }
+  }
+
+  &:focus-visible {
+    outline: toREm(2px) solid $color-white;
+    outline-offset: toREm(6px);
+  }
+}
+
+@media (max-width: 1500px) and (min-width: 601px) {
+  .menu-page {
+    padding-inline: toREm(20px);
+  }
+
+  .menu-cards {
+    gap: clamp(toREm(16px), 2vw, toREm(26px));
+  }
+
+  .menu-card {
+    flex-basis: min(29vw, toREm(400px));
+    width: min(29vw, toREm(400px));
+    height: auto;
+    aspect-ratio: 440 / 665;
+  }
+}
+
+@media (max-width: 600px) {
+  .menu-page {
+    min-height: 100svh;
+    align-items: flex-start;
+    overflow: clip;
+    padding: toREm(104px) toREm(10px) toREm(64px);
+    background-position: center top;
+
+    &__logo {
+      top: toREm(4px);
+      left: 50%;
+      width: toREm(128px);
+      height: toREm(82px);
+      transform: translateX(-50%);
+    }
+  }
+
+  .menu-cards {
+    width: 100%;
+    flex-direction: column;
+    gap: toREm(60px);
+    padding-block: toREm(20px) toREm(36px);
+  }
+
+  .menu-card {
+    flex: 0 0 auto;
+    width: min(100%, toREm(440px));
+    height: auto;
+    aspect-ratio: 440 / 665;
+    padding: toREm(8px);
+    border-width: toREm(8px);
+    transition:
+      box-shadow 180ms ease,
+      border-width 180ms ease;
+
+    &:hover,
+    &:focus-visible {
+      border-width: toREm(14px);
+      transform: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-card {
+    transition: none;
+  }
+}

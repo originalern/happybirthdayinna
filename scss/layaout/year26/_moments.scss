@@ -1,0 +1,127 @@
+@use '../../base/functions' as *;
+@use '../../base/variables' as *;
+
+.moments {
+  padding-top: toREm(54px);
+  padding-bottom: toREm(80px);
+}
+
+.moments__heading {
+  margin-bottom: toREm(44px);
+
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: toREm(10px);
+    margin: 0;
+    color: $color-white;
+    font-family: $font-heading;
+    font-size: toREm(40px);
+    font-weight: 700;
+  }
+
+  h2 span {
+    color: $color-pink;
+  }
+
+  p {
+    max-width: toREm(460px);
+    margin: toREm(14px) 0 0;
+    color: #ded7d7;
+    font-size: toREm(15px);
+    line-height: 1.55;
+  }
+}
+
+.moments__featured {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: toREm(28px);
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+  }
+}
+
+.moments__personal {
+  display: grid;
+  width: min(100%, toREm(720px));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: toREm(40px);
+  margin: toREm(46px) auto 0;
+
+  figure {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    margin: 0;
+    text-align: center;
+  }
+
+  img {
+    width: min(100%, toREm(260px));
+    height: auto;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  figcaption {
+    margin-top: toREm(24px);
+    color: #eee7e7;
+    font-family: $font-heading;
+    font-size: toREm(17px);
+    line-height: 1.1;
+  }
+}
+
+@media (max-width: 800px) {
+  .moments__featured {
+    gap: toREm(18px);
+  }
+}
+
+@media (max-width: 600px) {
+  .moments {
+    padding-top: toREm(36px);
+    padding-bottom: toREm(52px);
+  }
+
+  .moments__heading {
+    margin-bottom: toREm(28px);
+
+    h2 {
+      font-size: toREm(30px);
+    }
+
+    p {
+      margin-top: toREm(10px);
+      font-size: toREm(14px);
+    }
+  }
+
+  .moments__featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: toREm(12px);
+
+    img:last-child {
+      grid-column: 1 / -1;
+      width: min(72%, toREm(300px));
+      justify-self: center;
+    }
+  }
+
+  .moments__personal {
+    gap: toREm(16px);
+    margin-top: toREm(30px);
+
+    figcaption {
+      margin-top: toREm(16px);
+      font-size: toREm(14px);
+    }
+  }
+}

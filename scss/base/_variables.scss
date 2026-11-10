@@ -1,0 +1,16 @@
+$color-white: #ffffff;
+$color-green: #95e16f;
+$color-gray: #d9d9d9;
+$color-yellow: #ffd608;
+$color-pink: #f79595;
+$color-background: #191919;
+$color-card-gold: #f5cb5b;
+$color-card-cream: #fdf2af;
+$color-text: $color-white;
+$color-muted: $color-gray;
+$font-body: 'Roboto', Arial, sans-serif;
+$font-heading: 'Roboto Condensed', 'Roboto', Arial, sans-serif;
+@use './functions' as *;
+
+$container-width: toREm(1500px);
+$container-gutter: toREm(24px);

@@ -1,0 +1,136 @@
+@use '../../base/functions' as *;
+@use '../../base/variables' as *;
+
+.special {
+  padding-top: toREm(54px);
+  padding-bottom: toREm(64px);
+}
+
+.special__heading {
+  margin-bottom: toREm(18px);
+
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: toREm(8px);
+    margin: 0;
+    color: $color-white;
+    font-family: $font-heading;
+    font-size: toREm(28px);
+    font-weight: 700;
+  }
+
+  span {
+    color: $color-pink;
+  }
+}
+
+.special__wordmark {
+  width: min(100%, toREm(850px));
+  height: auto;
+  margin: 0 auto toREm(34px);
+  object-fit: contain;
+}
+
+.special__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: toREm(18px);
+}
+
+.special-stat {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+
+  img {
+    width: min(100%, toREm(160px));
+    height: toREm(196px);
+    margin-bottom: toREm(8px);
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  h3 {
+    margin: 0 0 toREm(6px);
+    color: $color-white;
+    font-family: $font-heading;
+    font-size: toREm(20px);
+    font-weight: 700;
+  }
+
+  p {
+    min-height: toREm(56px);
+    margin: 0;
+    color: #c9c0c0;
+    font-size: toREm(15px);
+    line-height: 1.4;
+  }
+
+  strong {
+    display: block;
+    margin-top: toREm(10px);
+    color: $color-yellow;
+    font-family: $font-heading;
+    font-size: toREm(20px);
+    font-weight: 700;
+  }
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    gap: toREm(14px);
+    margin-top: toREm(18px);
+    color: $color-green;
+    font-size: toREm(12px);
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 900px) {
+  .special__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: toREm(26px) toREm(18px);
+  }
+
+  .special-stat p {
+    min-height: toREm(42px);
+  }
+}
+
+@media (max-width: 600px) {
+  .special {
+    padding-top: toREm(36px);
+    padding-bottom: toREm(46px);
+  }
+
+  .special__heading {
+    margin-bottom: toREm(12px);
+
+    h2 {
+      font-size: toREm(22px);
+    }
+  }
+
+  .special__wordmark {
+    margin-bottom: toREm(22px);
+  }
+
+  .special__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: toREm(24px) toREm(16px);
+  }
+
+  .special-stat {
+    img {
+      height: toREm(180px);
+    }
+
+    p {
+      min-height: auto;
+      max-width: toREm(180px);
+    }
+  }
+}

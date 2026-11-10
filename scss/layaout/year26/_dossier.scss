@@ -1,0 +1,142 @@
+@use '../../base/functions' as *;
+@use '../../base/variables' as *;
+
+.dossier {
+  width: 100%;
+}
+
+.dossier__hero {
+  position: relative;
+  width: min(100%, toREm(1500px));
+  height: clamp(toREm(420px), 58vw, toREm(610px));
+  margin-inline: auto;
+  overflow: hidden;
+}
+
+.dossier__wordmark {
+  position: absolute;
+  z-index: 0;
+  top: 4%;
+  left: 50%;
+  width: 78%;
+  height: 92%;
+  object-fit: contain;
+  object-position: center;
+  transform: translateX(-50%);
+}
+
+.dossier__portrait {
+  position: absolute;
+  z-index: 1;
+  right: 50%;
+  bottom: 0;
+  width: auto;
+  height: 94%;
+  object-fit: contain;
+  object-position: bottom;
+  transform: translateX(50%);
+}
+
+.dossier__hero::after {
+  position: absolute;
+  z-index: 2;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 42%;
+  background: linear-gradient(
+    to bottom,
+    rgba($color-background, 0),
+    rgba($color-background, 0.82) 72%,
+    $color-background
+  );
+  content: '';
+  pointer-events: none;
+}
+
+.dossier__content {
+  position: relative;
+  z-index: 3;
+  padding: 0 0 toREm(46px);
+}
+
+.dossier__content h1 {
+  margin: 0 0 toREm(22px);
+  color: $color-white;
+  font-family: 'Roboto Mono', monospace;
+  font-size: clamp(toREm(14px), 2.55vw, toREm(40px));
+  font-weight: 700;
+  font-synthesis: weight;
+  line-height: 1.5;
+}
+
+.dossier__details {
+  display: grid;
+  gap: toREm(12px);
+  margin: 0;
+  font-family: 'Roboto Mono', monospace;
+  font-size: toREm(15px);
+  line-height: 1.5;
+}
+
+.dossier__details div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 toREm(8px);
+}
+
+.dossier__details dt {
+  color: #d2c3c3;
+}
+
+.dossier__details dd {
+  margin: 0;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .dossier__hero {
+    height: min(112vw, toREm(450px));
+    min-height: toREm(340px);
+  }
+
+  .dossier__wordmark {
+    top: 8%;
+    left: 1%;
+    width: 98%;
+    height: 84%;
+    object-position: left center;
+    transform: none;
+  }
+
+  .dossier__portrait {
+    right: 5%;
+    height: 94%;
+    max-width: 58%;
+    transform: none;
+  }
+
+  .dossier__hero::after {
+    height: 38%;
+    background: linear-gradient(
+      to bottom,
+      rgba($color-background, 0),
+      rgba($color-background, 0.8) 66%,
+      $color-background
+    );
+  }
+
+  .dossier__content {
+    padding-bottom: toREm(36px);
+  }
+
+  .dossier__content h1 {
+    margin-bottom: toREm(16px);
+    font-size: clamp(toREm(11px), 3.2vw, toREm(16px));
+  }
+
+  .dossier__details {
+    gap: toREm(10px);
+    font-size: toREm(11px);
+  }
+}

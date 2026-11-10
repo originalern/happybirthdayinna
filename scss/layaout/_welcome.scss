@@ -1,0 +1,152 @@
+@use '../base/functions' as *;
+@use '../base/variables' as *;
+
+#app {
+  min-height: 100svh;
+}
+
+.welcome-screen {
+  position: relative;
+  display: grid;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    linear-gradient(rgba(#17140f, 0.22), rgba(#17140f, 0.22)),
+    url('/src/assets/main/bg.png') center center / cover no-repeat;
+  place-items: center;
+
+  &__watermark {
+    position: absolute;
+    z-index: -1;
+    top: 34%;
+    left: 11.5%;
+    width: min(70vw, toREm(1206px));
+    max-width: none;
+    height: auto;
+    pointer-events: none;
+  }
+
+  &__intro {
+    position: absolute;
+    z-index: 2;
+    top: 35%;
+    left: 20.7%;
+    display: flex;
+    width: 23%;
+    min-width: toREm(300px);
+    align-items: center;
+    flex-direction: column;
+    gap: clamp(toREm(70px), 12vh, toREm(140px));
+  }
+
+  &__button {
+    width: 100%;
+  }
+
+  &__character {
+    position: absolute;
+    z-index: 1;
+    right: 7.5%;
+    bottom: 0;
+    width: min(42.25vw, toREm(730px));
+    max-width: none;
+    height: auto;
+    object-fit: contain;
+    object-position: bottom;
+    filter: drop-shadow(0 toREm(16px) toREm(30px) rgba(#000, 0.42));
+    transition: filter 450ms ease;
+
+    &:hover {
+      filter: drop-shadow(0 toREm(20px) toREm(38px) rgba(#000, 0.5));
+    }
+  }
+}
+
+.vault-tec {
+  position: relative;
+  display: grid;
+  width: toREm(450px);
+  height: toREm(128px);
+  place-items: end center;
+
+  &__caption {
+    position: absolute;
+    top: toREm(8px);
+    left: 50%;
+    color: $color-white;
+    font-family: $font-heading;
+    font-size: toREm(13px);
+    font-style: italic;
+    font-weight: 700;
+    white-space: nowrap;
+    transform: translateX(-50%) rotate(-15deg);
+  }
+
+  &__mark {
+    width: toREm(450px);
+    height: toREm(150px);
+    object-fit: contain;
+  }
+}
+
+@media (max-width: 500px) {
+  .welcome-screen {
+    min-height: 100svh;
+
+    &::after {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 48%;
+      background: linear-gradient(
+        to bottom,
+        rgba($color-background, 0),
+        rgba($color-background, 0.96) 72%,
+        $color-background
+      );
+      content: '';
+      pointer-events: none;
+    }
+
+    &__watermark {
+      bottom: 36%;
+      left: -11%;
+      width: 90vw;
+    }
+
+    &__intro {
+      z-index: 3;
+      top: auto;
+      bottom: toREm(100px);
+      left: 50%;
+      width: min(80%, toREm(340px));
+      min-width: 0;
+      gap: toREm(18px);
+      transform: translateX(-50%);
+    }
+
+    &__character {
+      right: -1%;
+      bottom: -10%;
+      width: min(100vw, toREm(620px));
+    }
+  }
+
+  .vault-tec {
+    width: toREm(145px);
+    height: toREm(100px);
+  }
+
+  .vault-tec__mark {
+    width: toREm(145px);
+    height: toREm(90px);
+  }
+
+  .vault-tec__caption {
+    top: toREm(4px);
+    font-size: toREm(11px);
+  }
+}

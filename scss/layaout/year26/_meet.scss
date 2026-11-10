@@ -1,0 +1,125 @@
+@use '../../base/functions' as *;
+@use '../../base/variables' as *;
+
+.meet {
+  padding-top: toREm(54px);
+  padding-bottom: toREm(80px);
+}
+
+.meet__heading {
+  margin-bottom: toREm(68px);
+
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: toREm(10px);
+    margin: 0;
+    color: $color-white;
+    font-family: $font-heading;
+    font-size: toREm(40px);
+    font-weight: 700;
+  }
+
+  h2 span {
+    color: $color-pink;
+  }
+
+  p {
+    max-width: toREm(460px);
+    margin: toREm(14px) 0 0;
+    color: #ded7d7;
+    font-size: toREm(15px);
+    line-height: 1.55;
+  }
+}
+
+.meet__grid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  align-items: start;
+  gap: toREm(48px) toREm(18px);
+}
+
+.meet-person {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+
+  > img,
+  > span {
+    display: block;
+    width: min(100%, toREm(110px));
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  > span {
+    background: $color-gray;
+  }
+
+  h3 {
+    margin: toREm(22px) 0 0;
+    color: $color-white;
+    font-family: $font-heading;
+    font-size: toREm(18px);
+    font-weight: 700;
+  }
+
+  p {
+    margin: toREm(26px) 0 0;
+    color: #a69e9e;
+    font-size: toREm(15px);
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 1000px) {
+  .meet__grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .meet {
+    padding-top: toREm(36px);
+    padding-bottom: toREm(52px);
+  }
+
+  .meet__heading {
+    margin-bottom: toREm(34px);
+
+    h2 {
+      font-size: toREm(30px);
+    }
+
+    p {
+      margin-top: toREm(10px);
+      font-size: toREm(14px);
+    }
+  }
+
+  .meet__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: toREm(34px) toREm(12px);
+  }
+
+  .meet-person {
+    > img,
+    > span {
+      width: min(100%, toREm(100px));
+    }
+
+    h3 {
+      margin-top: toREm(14px);
+      font-size: toREm(15px);
+    }
+
+    p {
+      margin-top: toREm(14px);
+      font-size: toREm(13px);
+    }
+  }
+}
