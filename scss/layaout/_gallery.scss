@@ -1,0 +1,25 @@
+@use '../base/functions' as *;
+@use '../base/variables' as *;
+
+.gallery-page {
+    padding: 64px;
+}
+
+.gallery-page__container {
+    width: min(100% - 48 px, 1400px);
+    margin-inline: auto;
+}
+
+.gallery-page__header {
+    margin-bottom: 32px;
+}
+
+.gallery {
+    column-count: 4;
+    column-gap: toREM(16);
+}
+
+.gallery__item {
+    break-inside: avoid;
+    margin-bottom: 16px;
+}

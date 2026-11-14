@@ -4,7 +4,7 @@
 @use './components/button';
 @use './layaout/welcome';
 @use './layaout/menu';
-@use './layaout/year26/header';
+@use './layaout/header';
 @use './layaout/year26/dossier';
 @use './layaout/year26/qwest-year';
 @use './layaout/year26/special';
@@ -15,4 +15,5 @@
 @use './layaout/year26/meet';
 @use './layaout/year26/pic';
 @use './layaout/year26/vibe';
-@use './layaout/year26/footer';
+@use './layaout/gallery';
+@use './layaout/footer';
