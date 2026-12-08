@@ -39,14 +39,12 @@
   gap: toREm(42px);
 
   > img,
-  > video,
   .pic__more {
     width: 100%;
     aspect-ratio: 245 / 399;
   }
 
-  > img,
-  > video {
+  > img {
     object-fit: cover;
   }
 }
