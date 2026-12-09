@@ -64,6 +64,12 @@
   transition: transform 350ms ease;
 }
 
+.gallery__video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .gallery__link:hover img,
 .gallery__link:focus-visible img {
   transform: scale(1.035);
